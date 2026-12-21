@@ -219,17 +219,17 @@ const IG_URL = "https://www.instagram.com/sugar__picks/";
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe0BgyWCIvpz0W0QBhLL3nwuhCxF9sHrlyZTudGola9gWyf5g/viewform";
 const FORM_ENTRY = {what:"entry.9333328", kind:"entry.1078455869"};
 const NOTION_URL = "https://app.notion.com/p/40bd7659c31b81c1b399fe16d4338deb";
-/* 2026-11-04 쿠팡 인플루언서에서 만든 링크. 타입이 둘이면 그중 하나가 랜덤으로 열려요 */
+/* 2026-12-21 쿠팡 파트너스 간편 링크(1개 옵션 고정). 타입이 둘이면 그중 하나가 랜덤으로 열려요 */
 const BUY = {
-  1:{coupang:["https://link.coupang.com/a/ipiBZ9JOYS"], label:["올림포스 유기농 100% 피넛버터 스무스"]},
-  2:{coupang:["https://link.coupang.com/a/ipiDpvdC1I"], label:["고넛츠 유기농 피넛버터"]},
-  /* 아래 7개는 쿠팡 일반 상품 주소(2026-12-17). 파트너스 링크(link.coupang.com)로 바꾸면 수수료 고지가 같이 떠요 */
-  6:{coupang:["https://www.coupang.com/vp/products/8739908377","https://www.coupang.com/vp/products/6404971960"], label:["썸&썸 황토가마 스무스 땅콩버터","썸&썸 국산 땅콩버터"]},
-  8:{coupang:["https://www.coupang.com/vp/products/8082369975"], label:["유기샘 순수 국산 땅콩버터"]},
-  11:{coupang:["https://www.coupang.com/vp/products/7798050078","https://www.coupang.com/vp/products/7786499967"], label:["크레이지피넛 땅콩버터","크레이지피넛 땅콩버터 크런치"]},
-  12:{coupang:["https://www.coupang.com/vp/products/8732976141"], label:["머시스키친 짜 먹는 땅콩버터"]},
-  16:{coupang:["https://www.coupang.com/vp/products/8539934756","https://www.coupang.com/vp/products/8588709717"], label:["피피넛 피넛버터 클래식","피피넛 피넛버터 크런치 그레인"]},
-  18:{coupang:["https://www.coupang.com/vp/products/9000443633","https://www.coupang.com/vp/products/9000443785"], label:["옳곡 땅콩버터 스무스","옳곡 땅콩버터 크런치"]},
+  1:{coupang:["https://link.coupang.com/a/jFbdY9yugS","https://link.coupang.com/a/jFbd2UUNZA"], label:["올림포스 유기농 100% 피넛버터 스무스","올림포스 유기농 피넛버터 크런치"]},
+  2:{coupang:["https://link.coupang.com/a/jFbd6Do5BY"], label:["고넛츠 유기농 피넛버터"]},
+  6:{coupang:["https://link.coupang.com/a/jFbealXaIC","https://link.coupang.com/a/jFbed93Dr2"], label:["썸&썸 황토가마 스무스 땅콩버터","썸&썸 국산 땅콩버터"]},
+  8:{coupang:["https://link.coupang.com/a/jFbehYErXo"], label:["유기샘 순수 국산 땅콩버터"]},
+  11:{coupang:["https://link.coupang.com/a/jFbelF0k3w","https://link.coupang.com/a/jFbepuAQnI"], label:["크레이지피넛 땅콩버터","크레이지피넛 땅콩버터 크런치"]},
+  12:{coupang:["https://link.coupang.com/a/jFbetATn7Q"], label:["머시스키친 짜 먹는 땅콩버터"]},
+  16:{coupang:["https://link.coupang.com/a/jFbexmxiYD","https://link.coupang.com/a/jFbeBahj5M"], label:["피피넛 피넛버터 클래식","피피넛 피넛버터 크런치 그레인"]},
+  18:{coupang:["https://link.coupang.com/a/jFbeE2g0YK","https://link.coupang.com/a/jFbeJFu1Om"], label:["옳곡 땅콩버터 스무스","옳곡 땅콩버터 크런치"]},
+  /* 코코하는 쿠팡 파트너스에서 링크 생성이 막힌 상품(smart-filter blacklist)이라 일반 주소 그대로. TOP 6 밖이라 버튼에 안 나옴 */
   20:{coupang:["https://www.coupang.com/vp/products/9770332168"], label:["코코하 우도 땅콩 넛버터"]}
 };
 /* TOP 6 = 성분 통과 21개 중 제조사·수입사 검사 자료를 받은 제품. 숫자는 원래 순위(가격순)

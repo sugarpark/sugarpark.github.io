@@ -241,6 +241,53 @@ footer p{margin-top:6px;line-height:1.7}
   .product .image{flex-basis:61px}
 }
 @media (prefers-reduced-motion:reduce){.stamp.pop{animation:none}}
+/* 차례로 열리는 칸: 테스트 → TOP 6 → 통과 21개 → 기준 밖 */
+.ladder h2{margin-bottom:0}
+.rungs{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rung{width:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n t c" "p p p";align-items:center;gap:4px 14px;text-align:left;border-radius:18px;padding:15px 16px 14px;background:#f6ecd9;border:2px dashed #cdb894;color:var(--ink)}
+.rung .n{grid-area:n;font:italic 900 30px/1 Georgia,serif;color:#a88c70;width:26px;text-align:center}
+.rung .t{grid-area:t;min-width:0}
+.rung .t b{display:block;font-size:19px;font-weight:900;letter-spacing:-.05em;line-height:1.25}
+.rung .t small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.4}
+.rung .c{grid-area:c;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:850;white-space:nowrap;color:#8a6f58}
+.rung .c svg{width:15px;height:15px}
+.rung .peek{grid-area:p;display:flex;gap:7px;margin-top:10px;overflow:hidden}
+.rung .peek span{flex:0 0 48px;height:52px;border-radius:10px;background:#fff9ed;display:grid;place-items:center;overflow:hidden;position:relative}
+.rung .peek img{max-height:46px;max-width:44px;object-fit:contain}
+.rung .peek svg{height:34px;color:#956238}
+.rung .peek span>*{transition:filter .7s ease,opacity .7s ease}
+.rung.locked .peek span>*{filter:blur(6px) saturate(.6);opacity:.75}
+.rung.next{border:2px solid var(--ink);background:#fffdf7;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.rung.next .n{color:var(--ink)}
+.rung.next .c{background:var(--lime);color:var(--ink);border-radius:9px;padding:7px 11px}
+.rung.next .peek span>*{filter:blur(4px);opacity:.85}
+.rung.next:hover{background:#fff6d8}
+.rung.open{border:2px solid var(--line);background:#fffdf7;cursor:pointer}
+.rung.open .n{color:var(--ink)}
+.rung.open .c{color:var(--ink)}
+.rung.open:hover{background:#f6ecd9}
+.rung.locked{cursor:default}
+.ladder .skip{display:block;margin:16px auto 0}
+.more-stage{margin-top:26px}
+.more-stage>h3{font-size:22px;font-weight:900;letter-spacing:-.05em;display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.more-stage>h3 .n{font:italic 900 26px/1 Georgia,serif}
+.more-stage .rungs{margin-top:0}
+.reveal{animation:reveal .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.reveal .peekdone span>*{animation:unblur .8s ease both}
+@keyframes unblur{0%{filter:blur(6px)}100%{filter:none}}
+.tabs button .lk{display:inline-flex;vertical-align:-2px;margin-left:3px}
+.tabs button .lk svg{width:15px;height:15px}
+.tabs button:disabled{cursor:default;opacity:.55}
+@media (max-width:620px){
+  .rung{padding:13px 13px 12px;gap:3px 11px;border-radius:16px}
+  .rung .t b{font-size:17px}
+  .rung .n{font-size:26px;width:22px}
+  .rung .peek{gap:6px}
+  .rung .peek span{flex-basis:44px;height:48px}
+  .more-stage>h3{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal .peekdone span>*{animation:none}.rung .peek span>*{transition:none}}
 </style>
 </head><body>
 <header>
@@ -404,6 +451,7 @@ function tagOf(k, r){
 const ICON = {
   out:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   ok:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>',
+  lock:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   wait:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>'
 };
 /* 끝 글자 받침에 따라 「예요/이에요」 */
@@ -438,27 +486,70 @@ function itemHTML(g, i, name, size){
   return `<button type="button" class="item" data-i="${i}"><span class="image">${photoOf(g)}</span>
     <span class="name">${esc(name || g.n)}<small>${esc(size || sizeText(g))}</small></span>${tagOf(g.k, g.r)}<span class="arrow" aria-hidden="true">›</span></button>`;
 }
+/* 테스트를 해야 칸이 차례로 열려요: 1 TOP 6 → 2 통과 21개 → 3 기준 밖. 같은 탭에서만 기억해요(sessionStorage) */
+let level = 0;
+try { level = Math.min(3, +sessionStorage.getItem("pb_level") || 0); } catch(e){}
+function unlock(n){
+  if (n <= level) return;
+  level = n;
+  try { sessionStorage.setItem("pb_level", String(n)); } catch(e){}
+  track("unlock", {level: n});
+}
+const HOLDROWS = ROWS.filter(r => r.k==="hold");
+const STAGES = [
+  {n:1, title:"박슈가 추천 TOP 6", sub:"유기농 5개와 검사 자료를 받은 국산 1개", peek: () => PICKS.map(photoTop)},
+  {n:2, title:`원재료 통과 ${TOPS.length}개`, sub:"땅콩만 들어간 유기농·국산 땅콩버터", peek: () => TOPS.filter(t => !pickNo(t.rank)).slice(0,6).map(t => photoTop(t.rank))},
+  {n:3, title:`기준 밖 ${HOLDROWS.length}개`, sub:"소금·설탕·팜유 같은 게 더 들어간 제품", peek: () => HOLDROWS.filter(r => NPHOTO[r.n]).slice(0,6).map(r => img(NPHOTO[r.n]))}
+];
+function rungState(n){ return n <= level ? "open" : (level >= 1 && n === level+1) ? "next" : "locked"; }
+function rungHTML(st){
+  const state = rungState(st.n);
+  const chip = state==="open" ? "보기 ›" : state==="next" ? "열기" : `${ICON.lock}${st.n===1 ? "테스트 후" : "잠김"}`;
+  return `<li><button type="button" class="rung ${state}" data-stage="${st.n}"${state==="locked" ? ' aria-disabled="true"' : ""}>
+    <span class="n">${st.n}</span><span class="t"><b>${esc(st.title)}</b><small>${esc(st.sub)}</small></span><span class="c">${chip}</span>
+    <span class="peek" aria-hidden="true">${st.peek().map(x => `<span>${x}</span>`).join("")}</span></button></li>`;
+}
 function renderHome(){
   setCompact(false);
-  const tabs = ["TOP 6", `추천 ${TOPS.length}개`, `전체 ${ROWS.length}개`];
+  const intro = level === 0 ? "지금 먹는 땅콩버터 이름을 먼저 넣어보세요. 결과가 나오면 박슈가 추천 TOP 6부터 하나씩 열려요."
+                            : "열린 칸은 언제든 다시 볼 수 있어요. 다음 칸을 눌러 열어보세요.";
+  $view.innerHTML = `<section class="ladder">
+      <h2>${level === 0 ? "테스트하면 하나씩 열려요" : "하나씩 열어보세요"}</h2>
+      <p class="intro">${intro}</p>
+      <ol class="rungs">${STAGES.map(rungHTML).join("")}</ol>
+      ${level === 0 ? `<button type="button" class="more skip" data-skip>먹는 땅콩버터가 없다면 TOP 6부터 보기</button>` : ""}
+    </section>${HELPER}`;
+}
+function renderList(){
+  setCompact(true);
+  const tabs = ["TOP 6", `통과 ${TOPS.length}개`, `기준 밖 ${HOLDROWS.length}개`];
   let body = "";
   if (tab === 0) body = `<h2>유기농 5개와 옳곡 미니컵</h2>
     <p class="intro">유기농은 전부, 국산은 잔류농약·아플라톡신 검사 자료를 둘 다 받은 것만 골랐어요.</p>
     <div class="grid">${PICKS.map(r => tileHTML(r, true)).join("")}</div>
     <p class="caption">S는 유기농, A는 국산 땅콩이에요. 제품을 누르면 원재료와 쿠팡 링크를 볼 수 있어요.</p>
     <p class="disc">${DISC}</p>`;
-  else if (tab === 1) body = `<h2>땅콩 100% 추천 ${TOPS.length}개</h2>
-    <p class="intro">유기농(S) 5개와 국산(A) ${TOPS.length-5}개예요. 같은 등급 안에서는 100g당 가격이 낮은 순이에요.</p>
+  else if (tab === 1) body = `<h2>원재료 통과 ${TOPS.length}개</h2>
+    <p class="intro">땅콩만 들어간 유기농(S) 5개와 국산(A) ${TOPS.length-5}개예요. 같은 등급 안에서는 100g당 가격이 낮은 순이에요.</p>
     <div class="grid">${TOPS.map(t => tileHTML(t.rank, false)).join("")}</div>`;
   else {
     const f = FILTERS.find(x => x[0] === filt), rows = ROWS.filter(f[2]);
     LIST = rows.map(r => ROWGROUP.get(r));
-    body = `<h2>제품별 원재료</h2>
+    body = `<h2>전수조사 ${ROWS.length}개</h2>
       <div class="filters" role="group" aria-label="판정으로 거르기">${FILTERS.map(([k,l,fn]) => `<button type="button" data-f="${k}" aria-pressed="${k===filt}">${l} <small>${ROWS.filter(fn).length}</small></button>`).join("")}</div>
       <p class="intro">${rows.length}개 · 맛과 용량별로 표시해요.</p>
       <div class="list">${rows.map((r,i) => itemHTML(LIST[i], i, r.n, r.s)).join("")}</div>`;
   }
-  $view.innerHTML = `<div class="tabs" role="group" aria-label="목록 고르기">${tabs.map((t,i) => `<button type="button" data-tab="${i}" aria-pressed="${i===tab}">${t}</button>`).join("")}</div>${body}${HELPER}`;
+  $view.innerHTML = `<div class="between subnav"><button type="button" class="back" data-home>← 처음으로</button></div>
+    <div class="tabs" role="group" aria-label="목록 고르기">${tabs.map((t,i) => { const st = rungState(i+1);
+      return `<button type="button" data-tab="${i}" aria-pressed="${i===tab}"${st==="locked" ? " disabled" : ""}>${t}${st==="open" ? "" : `<span class="lk">${ICON.lock}</span>`}</button>`; }).join("")}</div>${body}${HELPER}`;
+}
+function openStage(n){
+  const st = rungState(n);
+  if (st === "locked"){ if (level === 0){ toast("먼저 내 땅콩버터를 테스트해 보세요."); toTop(); setTimeout(() => $q.focus({preventScroll:true}), 350); } return; }
+  if (st === "next") unlock(n);
+  tab = n - 1; if (n === 3) filt = "no";
+  renderList(); toTop();
 }
 function goHome(scroll){ renderHome(); if (scroll !== false) toTop(); }
 function retry(){ $q.value = ""; $clear.hidden = true; $s.hidden = true; owned = null; goHome(); setTimeout(() => $q.focus({preventScroll:true}), 350); }
@@ -541,15 +632,33 @@ function actionsHTML(swap, extra){
       <ol class="buylist">${rows}</ol>
     </section>
     ${extra || ""}
-    <div class="pairs"><button type="button" class="share">결과 공유하기</button><button type="button" id="again" data-retry>다시 테스트</button></div>
-    <button type="button" class="more center" data-top6>박슈가 추천 TOP 6 보기 ›</button>`;
+    <div id="more">${moreHTML()}</div>
+    <div class="pairs"><button type="button" class="share">결과 공유하기</button><button type="button" id="again" data-retry>다시 테스트</button></div>`;
+}
+/* 결과 화면 아래: 2 통과 21개, 3 기준 밖을 차례로 연다 */
+const HOLD_SHOW = 20;
+function stageBody(n){
+  if (n === 2) return `<div class="grid">${TOPS.map(t => tileHTML(t.rank, false)).join("")}</div>
+    <p class="caption">같은 등급 안에서는 100g당 가격이 낮은 순이에요. 제품을 누르면 원재료를 볼 수 있어요.</p>`;
+  const rows = HOLDROWS.slice(0, HOLD_SHOW);
+  LIST = rows.map(r => ROWGROUP.get(r));
+  return `<div class="list">${rows.map((r,i) => itemHTML(LIST[i], i, r.n, r.s)).join("")}</div>
+    <button type="button" class="more center" data-stage="3">${HOLDROWS.length}개 전부 보기 ›</button>`;
+}
+function moreHTML(fresh){
+  return [2,3].map(n => {
+    const st = STAGES[n-1], state = rungState(n);
+    if (state === "open") return `<section class="more-stage${fresh === n ? " reveal" : ""}" id="stage${n}">
+        <h3><span class="n">${n}</span>${esc(st.title)}</h3><p class="intro">${esc(st.sub)}</p>${stageBody(n)}</section>`;
+    return `<section class="more-stage"><ol class="rungs">${rungHTML(st).replace('data-stage=', 'data-open=')}</ol></section>`;
+  }).join("");
 }
 function wireActions(){
   if (notFound) $view.querySelectorAll(".req").forEach(a => a.href = FORM_URL + "?usp=pp_url&" + FORM_ENTRY.what + "=" + encodeURIComponent(lastQuery)
     + "&" + FORM_ENTRY.kind + "=" + encodeURIComponent("땅콩버터 테스트에 제 제품이 없어요"));
 }
 function showResult(html, swap, extra){
-  setCompact(true);
+  setCompact(true); unlock(1);
   $view.innerHTML = `<div class="detail"><div class="between subnav"><button type="button" class="back" data-home>← 목록으로</button><button type="button" class="more" data-retry>다시 검색</button></div>
     ${html}${actionsHTML(swap, extra)}</div>${HELPER}`;
   wireActions(); toTop();
@@ -610,11 +719,15 @@ function burst(){
 
 /* ---------- 화면 안 버튼 ---------- */
 $view.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab]"); if (t){ tab = +t.dataset.tab; renderHome(); return; }
-  const f = e.target.closest("[data-f]"); if (f){ filt = f.dataset.f; renderHome(); return; }
+  const t = e.target.closest("[data-tab]"); if (t){ if (!t.disabled) openStage(+t.dataset.tab + 1); return; }
+  const f = e.target.closest("[data-f]"); if (f){ filt = f.dataset.f; renderList(); return; }
+  const op = e.target.closest("[data-open]"); if (op){ const n = +op.dataset.open; if (rungState(n) !== "next") return;
+    unlock(n); const m = document.getElementById("more"); m.innerHTML = moreHTML(n);
+    const sec = document.getElementById("stage" + n); if (sec) sec.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); return; }
+  const sg = e.target.closest("[data-stage]"); if (sg){ openStage(+sg.dataset.stage); return; }
+  if (e.target.closest("[data-skip]")){ unlock(1); openStage(1); return; }
   const tl = e.target.closest(".tile"); if (tl){ openRank(+tl.dataset.rank); return; }
   const it = e.target.closest(".item"); if (it){ pick(LIST[+it.dataset.i]); return; }
-  if (e.target.closest("[data-top6]")){ tab = 0; goHome(); return; }
   if (e.target.closest("[data-home]")){ goHome(); return; }
   if (e.target.closest("[data-retry]")){ retry(); return; }
   if (e.target.closest("#nf")){ showNotFound(lastQ); return; }

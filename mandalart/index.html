@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 만다라트</title>
+<meta name="claude:search" content="A Korean mandalart (9x9 goal chart) for 2027. Each visitor fills in their own chart: a personal motto, one core goal, eight big goals and eight to-dos for each, ticks off what is done, picks a theme and typeface, and saves it as a phone or laptop wallpaper or a print-ready A4 sheet. A dark title band with a foldable four-step how-to, pale ground, white card, neutral rounded cells with coloured goal cells, and six four-colour themes. Also known as mandal-art, mandala chart or goal grid.">
+<meta name="description" content="올해의 핵심 목표 하나, 큰 목표 8개, 할 일 64개를 채우고 배경화면과 A4로 저장하는 만다라트">
+<meta property="og:title" content="2027 만다라트">
+<meta property="og:description" content="오늘 한 칸이면 충분해. 나만의 만다라트를 채우고 배경화면으로 저장하세요.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&display=swap">
+<style>
+:root{--bg:#F9F7F7;--cell:#fff;--line:#DEE0E2;--ink:#112032;--dim:#505B68;--core:#112D4E;--cink:#fff;--tip:#DBE2EF;--bf:"Noto Sans KR"}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;background:var(--bg)}
+h1,h2,p{margin:0}h1,h2{font-weight:900;letter-spacing:-.03em}h2{font-size:19px;line-height:1.3}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{min-height:46px;padding:0 20px;border:1.5px solid var(--line);border-radius:99px;background:var(--cell);font-weight:700}
+.btn:active{transform:scale(.97)}
+.main{background:var(--core);color:var(--cink);border-color:var(--core)}
+.dim{color:var(--dim);font-size:13px}
+.card{background:var(--cell);border-radius:18px;padding:18px 14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--core);color:var(--cink);margin-bottom:18px}
+header>div{max-width:1200px;margin:auto;padding:26px 18px 22px;display:grid;gap:16px}
+@media(min-width:900px){header>div{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px 56px;padding:30px 28px}}
+h1{font-size:clamp(34px,8.6vw,52px);line-height:1.05}@media(max-width:899px){h1 br{display:none}}
+#say{display:block;margin-top:12px;max-width:340px}#say span{display:block;font-size:13px}
+#say input{width:100%;min-height:44px;border:0;border-bottom:1.5px dashed color-mix(in srgb,var(--cink) 60%,transparent);border-radius:0;background:none;color:inherit;font:700 18px "Noto Sans KR",sans-serif;padding:4px 0}
+#say input::placeholder{color:inherit;opacity:1}#say input:focus{outline:0;border-bottom:2.5px solid var(--cink)}#say input:focus::placeholder{opacity:.5}
+#status{display:inline-block;margin-top:10px;background:var(--cell);color:var(--ink);border-radius:99px;padding:4px 13px;font-size:13px}
+#how summary{min-height:44px;justify-content:space-between;gap:12px;font-size:16px;list-style:none;border-top:1px solid color-mix(in srgb,var(--cink) 28%,transparent)}#how summary::-webkit-details-marker{display:none}
+#how summary span{font-size:13px;font-weight:500}#how summary span::after{content:"펼치기"}#how[open] summary span::after{content:"접기"}
+#how summary:focus-visible{outline-color:var(--cink)}
+header li b{display:block;font-size:15px}
+header ol{list-style:none;margin:0;padding:8px 0 4px;display:grid;gap:12px 28px;counter-reset:n;font-size:13px;line-height:1.45}
+@media(min-width:700px){header ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+header li{counter-increment:n;position:relative;padding-left:33px}
+header li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--tip);color:var(--ink);font-weight:700;font-size:13px;line-height:22px;text-align:center}
+main{max-width:1200px;margin:auto;display:grid;gap:18px;padding:0 16px 18px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;padding-inline:24px}}
+.lace{padding:14px}
+#wrap{container-type:inline-size}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2cqw;font-family:var(--bf),"Noto Sans KR",sans-serif;font-weight:700}
+.blk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7cqw;padding:0;border:0;background:none;border-radius:1.4cqw;aspect-ratio:1;line-height:1.15;text-align:center}
+.blk[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.blk span{position:relative;border-radius:1.2cqw;display:grid;place-items:center;overflow:hidden;padding:.3cqw;overflow-wrap:anywhere;font-size:2.5cqw;aspect-ratio:1}
+.blk .m{font-size:2cqw}.blk .s{font-size:1.6cqw}.blk .t{font-weight:500}
+#count{margin-top:12px}
+</style>
+<header><div><div><h1>2027 <br>만다라트</h1><label id="say"><span>올해의 한마디, 눌러서 바꿔요</span><input id="motto" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="오늘 한 칸이면 충분해"></label><p id="status" role="status">나만의 만다라트를 채워 보세요</p></div>
+<details id="how" open><summary>한 해를 그리는 순서<span></span></summary><ol>
+<li><b>한가운데에 핵심 목표 하나</b>올해 가장 바라는 것만 골라요. 예: 내 몸을 먼저 챙기는 해</li>
+<li><b>그 둘레에 큰 목표 8개</b>건강, 돈, 관계처럼 올해 신경 쓰고 싶은 분야를 적어요.</li>
+<li><b>큰 목표마다 할 일 8개</b>「물 많이 마시기」보다 「점심 전에 물 두 잔」처럼 때와 횟수를 넣어요.</li>
+<li><b>해낸 일에는 체크</b>빈칸은 천천히 채워도 돼요. 배경화면으로 저장해 자주 봐요.</li></ol></details></div></header>
+<main>
+<section class="card lace" aria-label="전체 보기"><div id="wrap"><div id="grid"></div></div><p class="dim" id="count" style="text-align:center"></p></section>
+<style>
+#edit{scroll-margin-top:12px}
+.top{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center;gap:8px;margin-bottom:12px}
+.top .btn{padding:0;font-size:20px}.top h2{overflow-wrap:anywhere}
+#ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#ed>div{display:flex;flex-direction:column;border:2px solid transparent;border-radius:12px;min-height:138px;overflow:hidden}
+#ed>div:focus-within{border-color:var(--ink)}
+#ed textarea{flex:1;width:100%;border:0;background:none;resize:none;outline:0;padding:9px 8px 0;font-size:16px;line-height:1.3;font-weight:700;font-family:var(--bf),"Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+#ed textarea::placeholder{color:inherit;opacity:.78;font-weight:400}
+#ed button{border:0;background:none;min-height:44px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;padding:0 6px}
+#ed i{width:22px;height:22px;flex:none;margin:0 2px;border:1.5px solid currentColor;border-radius:7px;opacity:.75;display:grid;place-items:center}
+#ed [aria-pressed=true] i{background:var(--pin);border-color:var(--pin);opacity:1}
+#ed [aria-pressed=true] i::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid var(--cell);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+#ed button:disabled{opacity:.6}
+#hint{margin:12px 0 8px}#chips{display:flex;flex-wrap:wrap;gap:8px}#chips .btn{min-height:44px;padding:0 15px;font-weight:500}
+#back{margin-top:4px;width:100%}
+</style>
+<section id="edit" class="card" aria-label="칸 채우기">
+<div class="top"><button class="btn" id="prev" aria-label="이전 묶음">←</button><h2 id="name"></h2><button class="btn" id="next" aria-label="다음 묶음">→</button></div>
+<div id="ed"></div><p class="dim" id="hint"></p><div id="chips"></div>
+<button class="btn" id="back">핵심 목표로 돌아가기</button>
+</section>
+</main>
+<style>
+#more{max-width:1200px;margin:auto;padding:0 16px 32px;display:grid;gap:18px}
+@media(min-width:900px){#more{grid-template-columns:1fr 1fr;padding-inline:24px}#more .wide{grid-column:1/-1}}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{padding:0 0 8px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts label{position:relative;display:grid;place-items:center;gap:6px;min-height:78px;padding:8px 2px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px;text-align:center}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}
+.opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.sw{display:grid;grid-template-columns:repeat(4,15px);border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.sw b{height:28px}#themes{grid-template-columns:repeat(3,minmax(0,1fr))}#ttl{width:100%;min-height:46px;margin-bottom:6px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--cell);color:var(--ink);font:500 16px "Noto Sans KR",sans-serif}#ttl::placeholder{color:var(--dim);opacity:1}.ff{font-size:19px;line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#shot{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--cell);color:var(--ink)}
+#shot::backdrop{background:#0f1a2699}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.bar .btn{width:46px;padding:0;flex:none}
+.view{background:var(--bg);border-radius:12px;padding:16px;display:grid;place-items:center}
+#shot img{display:block;max-width:100%;max-height:min(58dvh,560px);box-shadow:0 2px 16px color-mix(in srgb,var(--ink) 18%,transparent)}
+#note{margin:12px 0}#note:empty{display:none}#save,#pdf{width:100%;margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+#code{width:100%;min-height:84px;margin-top:12px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;word-break:break-all}
+footer{text-align:center;padding:0 16px 48px}footer span{display:inline-block;background:var(--cell);border-radius:18px;padding:10px 18px;font-size:13px}footer a{color:inherit;font-weight:700}
+</style>
+<section id="more">
+<div class="card"><h2>꾸미기</h2><fieldset><legend>테마</legend><div class="opts" id="themes"></div></fieldset><fieldset><legend>글씨체</legend><div class="opts" id="fonts"></div></fieldset><fieldset><legend><label for="ttl">배경화면과 A4에 들어갈 이름</label></legend><input id="ttl" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="만다라트"><p class="dim">예: 슈가의 만다라트, 우리 집 만다라트. 비워 두면 「만다라트」로 나와요.</p></fieldset></div>
+<div class="card"><h2>저장하고 인쇄하기</h2><p class="dim">지금 고른 테마와 글씨체, 체크한 일까지 그대로 담겨요. A4는 400dpi라 인쇄해도 또렷해요.</p>
+<div class="row"><button class="btn main" id="phone">휴대폰 배경화면</button><button class="btn" id="mac">노트북 배경화면</button><button class="btn" id="a4">A4 인쇄용</button></div>
+</div>
+<div class="card wide"><h2>내 글은 나만 봐요</h2><p class="dim" id="where">여기 쓴 내용은 만든 사람이나 다른 방문자에게 보이지 않아요. 지금 쓰는 브라우저에만 저장되니, 방문 기록을 지우면 사라질 수 있어요. 아래 코드를 복사해 두면 언제든 되살릴 수 있어요.</p>
+<div class="row"><button class="btn" id="link">친구에게 링크 복사</button></div>
+<details><summary>백업하고 다른 기기로 옮기기</summary>
+<div class="row" style="margin-top:0"><button class="btn" id="copy">내 코드 복사</button><button class="btn" id="load">코드로 불러오기</button><button class="btn" id="wipe">모두 지우기</button></div>
+<textarea id="code" aria-label="백업 코드" placeholder="복사해 둔 코드를 여기에 붙여 넣고 「코드로 불러오기」를 누르세요"></textarea></details><p class="dim" id="say2" role="status"></p></div>
+</section>
+<dialog id="shot" aria-labelledby="shotname"><div class="bar"><h2 id="shotname"></h2><button class="btn" id="close" aria-label="닫기">✕</button></div>
+<div class="view"><img id="img" alt="만다라트 배경화면 미리보기"></div><p class="dim" id="note" role="status"></p><button class="btn main" id="pdf" hidden>A4 PDF 내려받기</button><button class="btn" id="save" hidden>이미지 내려받기</button></dialog>
+<footer><span>© 2027 슈가네 냉장고 <a href="https://www.instagram.com/sugar__picks" target="_blank" rel="noopener">@sugar__picks</a></span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),IDX=[0,1,2,3,5,6,7,8],KEY='mandalart-2027',PUBLIC='https://sugarpark.github.io/mandalart/',SOLO=!window.claude&&self===top;
+// 공유 주소: 공개 웹사이트로 열렸으면 그 주소, 파일이나 내 컴퓨터 주소로 열렸으면 PUBLIC
+const URL_=SOLO&&location.protocol==='https:'?location.href.split(/[?#]/)[0]:PUBLIC;
+const mix=(a,b,n)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*n+parseInt(b.substr(i,2),16)*(1-n)).toString(16).padStart(2,'0')).join('');
+const lum=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+const on=(h,ink)=>ratio(h,'#FFFFFF')>=Math.min(4.5,ratio(h,ink))?'#FFFFFF':ink;
+// 테마: Color Hunt 전체 기간(All time) 인기 상위 9개(2027-01-01 확인) 중 코랄·핑크·딥 블루를 뺀 6개.
+// [밝은 바탕, 연한 중간, 진한 중간, 가장 진한 색]. 글자색은 가장 진한 색을 어둡게 해서 만들고 대비로 고른다.
+const pal=(name,bg,m1,m2,core)=>{let n=.55,ink=core;do ink=mix(core,'#111111',n);while((ratio(ink,'#FFFFFF')<10||(ratio(core,'#FFFFFF')<4.5&&ratio(ink,core)<4.8))&&(n-=.05)>0);
+  const pale=lum(m1)>.66,soft=lum(core)>.25;
+  return[name,{bg,cell:'#FFFFFF',line:mix(ink,'#FFFFFF',.14),ink,dim:mix(ink,'#FFFFFF',.74),core,cink:on(core,ink),tip:soft||ratio(m1,ink)<4.5?bg:m1,
+    mid:ratio(m2,core)<1.25?ink:core,pin:soft?ink:core,done:mix(m1,'#FFFFFF',pale?.75:.5)},Array.from({length:8},(_,i)=>[m1,m2,core][i%3]),[bg,m1,m2,core]]};
+const T={
+c1:pal('민트','#E3FDFD','#CBF1F5','#A6E3E9','#71C9CE'),
+c2:pal('네이비','#F9F7F7','#DBE2EF','#3F72AF','#112D4E'),
+c5:pal('라테','#FFFBE9','#E3CAA5','#CEAB93','#AD8B73'),
+c6:pal('핑크 그레이','#F6F6F6','#FFE2E2','#FFC7C7','#8785A2'),
+c7:pal('라벤더','#F4EEFF','#DCD6F7','#A6B1E1','#424874'),
+c9:pal('블루 그레이','#DDE6ED','#9DB2BF','#526D82','#27374D')};
+const F={sans:['고딕','Noto Sans KR',700],round:['둥근','Jua',400],serif:['명조','Gowun Batang',700],hand:['손글씨','Gaegu',700]};
+const AREAS=['건강','일','돈','관계','배움','집','마음','쉼'];
+
+// 저장: 모든 입력은 먼저 이 브라우저(dirty)에 남는다. 주인·초대된 사람만 자기 전용 공간(data/users/<id>)으로 동기화하고,
+// 공개 링크로 온 방문자는 브라우저 저장만 쓴다. 공용 문서는 읽지도 쓰지도 않는다.
+const remote={},dirty={},busy={};let sel=0,col=null,mode='wait',synced=false,timer=0,delay=6000,stored=true,editable=false;
+const COPY=KEY+'-copy';let me=null,draftKey=SOLO?KEY:null,copyKey=null;
+const val=(b,f)=>dirty[b]?.[f]??remote[b]?.[f]??'';
+const txt=(b,f)=>String(val(b,f)).trim();
+const keep=()=>{if(!draftKey)return;try{localStorage.setItem(draftKey,JSON.stringify(dirty));stored=true}catch{stored=false}};
+const keepCopy=()=>{if(me&&copyKey)try{localStorage.setItem(copyKey,JSON.stringify({id:me,blocks:remote}))}catch{}};
+const readCopy=key=>{if(!key)return null;try{const c=JSON.parse(localStorage.getItem(key));return c&&typeof c.id==='string'&&c.blocks&&typeof c.blocks==='object'&&!Array.isArray(c.blocks)?c:null}catch{return null}};
+const say=t=>$('status').textContent=t;
+const here=()=>say(stored?'이 브라우저에 저장됨':'저장이 막힌 브라우저예요. 아래에서 코드를 복사해 두세요');
+const hasDirty=()=>Object.keys(dirty).some(b=>Object.keys(dirty[b]).length);
+const later=ms=>{clearTimeout(timer);timer=setTimeout(flush,ms)};
+function merge(o){for(const b in o)dirty[b]={...dirty[b],...o[b]};keep();paint();if(mode==='cloud'&&synced){say('저장 중');later(700)}else here()}
+const put=(b,f,v)=>merge({[b]:{[f]:v}});
+function flush(){if(mode==='cloud'&&synced)for(const b in dirty)send(b)}
+async function send(b){
+  if(busy[b]||!Object.keys(dirty[b]||{}).length)return;
+  busy[b]=1;const sent={...dirty[b]};let ok=false;
+  try{await col.doc(b).set({...remote[b],...sent});ok=true;delay=6000;
+    remote[b]={...remote[b],...sent};
+    for(const f in sent)if(dirty[b][f]===sent[f])delete dirty[b][f];
+    keepCopy();keep()}
+  catch(e){if(e?.code==='invalid_argument'){mode='local';here()}
+    else{say('아직 이 브라우저에만 저장됐어요. 다시 시도할게요');later(delay);delay=Math.min(delay*2,60000)}}
+  busy[b]=0;
+  if(ok){if(Object.keys(dirty[b]).length)send(b);else if(!hasDirty())say('저장됨')}
+}
+
+// 칸 정보: 묶음 k(0 = 가운데), 자리 p(0~8, 4 = 중심)
+function cell(k,p){
+  if(p===4)return k?{b:'b'+k,f:'goal',c:'g',ph:'큰 목표'}:{b:'b0',f:'core',c:'c',ph:'핵심 목표'};
+  const i=IDX.indexOf(p);
+  return k?{b:'b'+k,f:'t'+i,chk:'d'+i,c:val('b'+k,'d'+i)&&txt('b'+k,'t'+i)?'d':'',ph:'할 일'}:{b:'b'+(i+1),f:'goal',c:'g',to:i+1,ph:'큰 목표 '+(i+1)};
+}
+// 칸 하나의 [바탕, 글자]: 할 일은 옅은 바탕, 해낸 일과 큰 목표만 색을 쓴다
+function tone(x){const k=theme(),[,c,hs]=T[k];if(x.c==='c')return[c.mid,on(c.mid,c.ink)];
+  const h=hs[+x.b[1]-1];
+  if(x.c==='g')return[h,on(h,c.ink)];
+  return[x.c==='d'?c.done:mix(c.bg,'#F3F3F3',txt(x.b,x.f)?.8:.35),c.ink]}
+const BLK=IDX.map((p,i)=>[p,i+1]).concat([[4,0]]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+$('grid').innerHTML=BLK.map(k=>`<button class="blk" data-k="${k}">${'<span></span>'.repeat(9)}</button>`).join('');
+$('ed').innerHTML=Array.from({length:9},(_,p)=>`<div><textarea id="cell${p}" maxlength="24" autocomplete="off"></textarea><button type="button" id="act${p}"></button></div>`).join('');
+const opt=(n,k,l,x)=>`<label><input type="radio" name="${n}" id="${n}-${k}" value="${k}">${x}<span>${l}</span></label>`;
+$('themes').innerHTML=Object.entries(T).map(([k,[l,,,four]])=>opt('theme',k,l,`<span class="sw">${four.map(h=>`<b style="background:${h}"></b>`).join('')}</span>`)).join('');
+$('fonts').innerHTML=Object.entries(F).map(([k,[l,f,w]])=>opt('font',k,l,`<span class="ff" style="font-family:'${f}';font-weight:${w}">목표</span>`)).join('');
+$('chips').innerHTML=AREAS.map(a=>`<button class="btn" type="button">${a}</button>`).join('');
+
+const pick=(o,f,d)=>Object.hasOwn(o,val('look',f))?val('look',f):d,theme=()=>pick(T,'theme','c2'),font=()=>pick(F,'font','sans');
+// 각자 바꾸는 문구: 비어 있으면 placeholder의 기본 문구를 쓴다
+const TXT=[['motto','motto'],['ttl','title']],text=i=>$(i).value.trim()||$(i).placeholder;
+for(const[i,f]of TXT){$(i).oninput=e=>put('look',f,e.target.value);$(i).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)e.target.blur()}}
+function paint(){
+  const c=T[theme()][1],r=document.documentElement.style;
+  for(const k in c)r.setProperty('--'+k,c[k]);
+  r.setProperty('--bf',`"${F[font()][1]}"`);document.body.style.colorScheme='light';
+  $('theme-'+theme()).checked=true;$('font-'+font()).checked=true;
+  for(const input of document.querySelectorAll('#themes input,#fonts input,#motto,#ttl'))input.disabled=!editable;
+  for(const button of $('chips').children)button.disabled=!editable;
+  for(const[i,f]of TXT)if(document.activeElement!==$(i)&&$(i).value!==String(val('look',f)))$(i).value=val('look',f);
+  let filled=txt('b0','core')?1:0,done=0;
+  for(let k=1;k<9;k++){let n=0;if(txt('b'+k,'goal'))filled++;for(let i=0;i<8;i++)if(txt('b'+k,'t'+i)){filled++;if(val('b'+k,'d'+i))n++}done+=n}
+  $('count').textContent=`73칸 중 ${filled}칸을 채웠고, 그중 ${done}개를 해냈어요`;
+  for(const el of $('grid').children){
+    const k=+el.dataset.k;el.setAttribute('aria-pressed',k===sel);
+    el.setAttribute('aria-label',(k?val('b'+k,'goal')||'큰 목표 '+k:'핵심 목표')+' 묶음 열기');
+    [...el.children].forEach((s,p)=>{const x=cell(k,p),t=String(val(x.b,x.f));
+      if(s.textContent!==t)s.textContent=t;s.className=(t.length>12?'s':t.length>5?'m':'')+(x.c==='d'?' d':'')+(x.chk?' t':'');[s.style.background,s.style.color]=tone(x)});
+  }
+  $('name').textContent=sel?String(val('b'+sel,'goal')||'큰 목표 '+sel):'핵심 목표';
+  $('hint').textContent=sel?'숫자나 요일을 넣으면 지켰는지 바로 보여요. 예: 주 3회 30분 걷기':'가운데에 올해 가장 이루고 싶은 것 하나, 둘레에 그걸 돕는 큰 목표 8개를 적어요. 막히면 아래에서 골라 넣어요.';
+  $('chips').hidden=!!sel;$('back').hidden=!sel;
+  for(let p=0;p<9;p++){
+    const x=cell(sel,p),a=$('cell'+p),b=$('act'+p),t=String(val(x.b,x.f));
+    [a.parentNode.style.background,a.parentNode.style.color]=tone(x);a.placeholder=x.ph;a.setAttribute('aria-label',x.ph);a.disabled=!editable;
+    if(document.activeElement!==a&&a.value!==t)a.value=t;
+    b.hidden=!x.chk&&!x.to;
+    const h=x.chk?'<i></i>해냄':x.to?'할 일 쓰기':'';if(b.innerHTML!==h)b.innerHTML=h;
+    if(x.chk){b.setAttribute('aria-pressed',x.c==='d');b.disabled=!editable||!t.trim()}else{b.removeAttribute('aria-pressed');b.disabled=!editable}
+  }
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function open(k,go){document.activeElement?.blur?.();sel=(k+9)%9;paint();
+  if(go&&innerWidth<900)$('edit').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}
+$('grid').onclick=e=>{const b=e.target.closest('[data-k]');if(b)open(+b.dataset.k,true)};
+$('prev').onclick=()=>open(sel-1);$('next').onclick=()=>open(sel+1);$('back').onclick=()=>open(0,true);
+// 할 일의 내용이 바뀌면 입력 즉시 완료 표시를 푼다. 앞뒤 공백만 바뀐 경우는 유지한다.
+let from=null;
+function settle(){const w=from;from=null;if(!w)return paint();
+  const now=txt(w.b,w.f),o={};if(val(w.b,w.f)!==now)o[w.f]=now;
+  if(Object.keys(o).length)merge({[w.b]:o});else paint()}
+for(let p=0;p<9;p++){
+  $('cell'+p).onfocus=e=>{const x=cell(sel,p);from={b:x.b,f:x.f}};
+  $('cell'+p).oninput=e=>{const x=cell(sel,p),v=e.target.value.replace(/\n/g,' '),o={[x.f]:v};
+    if(x.chk&&val(x.b,x.chk)&&(!v.trim()||v.trim()!==txt(x.b,x.f)))o[x.chk]='';merge({[x.b]:o})};
+  $('cell'+p).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('cell'+(p+1)%9).focus()}};
+  $('cell'+p).onblur=settle;
+  $('act'+p).onclick=()=>{const x=cell(sel,p);if(x.to)return open(x.to,true);if(!x.chk)return;
+    const on=x.c!=='d';put(x.b,x.chk,on?1:'');};
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const has=AREAS.map((_,i)=>val('b'+(i+1),'goal'));if(has.includes(b.textContent))return;
+  const i=has.findIndex(v=>!v);if(i>=0)put('b'+(i+1),'goal',b.textContent)};
+$('themes').onchange=e=>{put('look','theme',e.target.value)};
+$('fonts').onchange=e=>{put('look','font',e.target.value)};
+
+// 작성 방법을 접어 두면 다음에도 접힌 채로 연다
+try{$('how').open=localStorage.getItem(KEY+'-how')!=='0'}catch{}
+$('how').ontoggle=()=>{try{localStorage.setItem(KEY+'-how',$('how').open?'1':'0')}catch{}};
+
+// 백업 코드
+const tell=t=>$('say2').textContent=t;
+const fields=b=>b==='b0'?['core']:b==='look'?['theme','font','motto','title']:['goal',...AREAS.flatMap((_,i)=>['t'+i,'d'+i])];
+const DOCS=['look',...Array.from({length:9},(_,i)=>'b'+i)];
+const dump=()=>{const o={};for(const b of DOCS)for(const f of fields(b)){const v=val(b,f);if(v)(o[b]??={})[f]=v}return'MDR1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))))};
+function parse(t){t=t.trim();if(!t.startsWith('MDR1.'))throw 0;
+  const o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(t.slice(5)),c=>c.charCodeAt(0)))),out={},box=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  if(!box(o))throw 0;
+  for(const b in o){if(!DOCS.includes(b)||!box(o[b]))throw 0;
+    for(const f in o[b]){const v=o[b][f];if(!fields(b).includes(f)||(/^d\d$/.test(f)?v!==1:typeof v!=='string'))throw 0}}
+  for(const b of DOCS){out[b]={};for(const f of fields(b)){const v=o[b]?.[f];out[b][f]=v===1?1:(v||'').slice(0,24)}}return out}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);tell(ok)}catch{$('code').closest('details').open=true;$('code').value=t;$('code').select();tell('자동 복사가 막혀 있어요. 아래 칸의 내용을 길게 눌러 복사하세요.')}}
+$('copy').onclick=()=>copy(dump(),'코드를 복사했어요. 메모장에 붙여 두세요.');
+$('link').onclick=()=>copy(URL_,'링크를 복사했어요. 친구는 빈 만다라트에서 시작해요.');
+// 되돌릴 수 없는 버튼은 두 번 눌러야 실행된다
+// ask()가 물어볼 말을 돌려준다. null이면 실행하지 않는다
+function twice(id,ask,run){const b=$(id),name=b.textContent;let t=0;b.onclick=()=>{if(t){clearTimeout(t);t=0;b.textContent=name;run();return}
+  const q=ask();if(!q)return;b.textContent=q;t=setTimeout(()=>{t=0;b.textContent=name},6000)}}
+const count=get=>DOCS.filter(b=>b!=='look').flatMap(b=>fields(b).filter(f=>!/^d\d$/.test(f)).map(f=>get(b,f))).filter(v=>String(v??'').trim()).length;
+let coming=null,asked='';
+twice('load',()=>{try{asked=$('code').value;coming=parse(asked)}catch{tell('코드가 맞지 않아서 아무것도 바꾸지 않았어요. MDR1로 시작하는 코드 전체를 붙여 넣어 주세요.');return null}
+  const now=count(txt),next=count((b,f)=>coming[b][f]);
+  tell((next?`코드에 ${next}칸이 들어 있어요.`:'빈 만다라트 코드예요.')+(now?` 불러오면 지금 쓴 ${now}칸은 ${next?'이 내용으로 바뀌어요':'모두 지워져요'}.`:''));
+  return'불러오기, 한 번 더'},
+  ()=>{if($('code').value!==asked)return tell('코드가 바뀌어서 불러오지 않았어요. 다시 눌러 주세요.');
+    const n=count((b,f)=>coming[b][f]);merge(coming);$('code').value='';tell(n?`${n}칸을 불러왔어요.`:'빈 만다라트를 불러왔어요.')});
+twice('wipe',()=>'정말 지울까요? 한 번 더',()=>{const o={};for(const b of DOCS)if(b!=='look'){o[b]={};for(const f of fields(b))o[b][f]=''}o.look={motto:'',title:''};merge(o);open(0);tell('모두 지웠어요.')});
+
+// 배경화면
+let blob=null,jpg=null,file='',kindNow='',downloads=null;
+function lines(g,t,w,chars){const out=[];let cur='';
+  for(const word of t.split(/\s+/)){const next=cur?cur+' '+word:word;
+    if(g.measureText(next).width<=w){cur=next;continue}
+    if(cur)out.push(cur);cur='';
+    if(g.measureText(word).width<=w){cur=word;continue}
+    if(!chars)return null;
+    for(const ch of word){if(g.measureText(cur+ch).width>w){out.push(cur);cur=ch}else cur+=ch}}
+  if(cur)out.push(cur);return out}
+
+async function make(kind){
+  // [너비, 높이, 판 크기, 판 위치]. A4는 210x297mm를 400dpi로 그린다
+  const a4=kind==='a4',[W,H,S,Y]={phone:[1290,2796,1098,1100],mac:[2880,1800,1110,430],a4:[3307,4677,2840,1130]}[kind],X=(W-S)/2,P=S*.035;
+  const c=T[theme()][1],[,fam,wt]=F[font()],all=DOCS.flatMap(b=>fields(b).map(f=>String(val(b,f)))).join('');
+  try{await document.fonts.load(`${wt} 30px "${fam}"`,all+text('motto'));await Promise.all([document.fonts.load('700 30px "Gowun Batang"','2027년'),document.fonts.load('900 30px "Noto Sans KR"',text('ttl')),document.fonts.load('500 30px "Noto Sans KR"','슈가네 냉장고')])}catch{}
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle=a4?'#FFFFFF':c.bg;g.fillRect(0,0,W,H);
+  g.fillStyle=c.cell;g.beginPath();g.roundRect(X-P,Y-P,S+P*2,S+P*2,S*.04);g.fill();
+  g.textAlign='center';g.textBaseline='middle';
+  const gap=S*.022,B=(S-gap*2)/3,q=S*.007,C=(B-q*2)/3;
+  g.fillStyle=c.ink;g.font=`700 ${S*.115}px "Gowun Batang",serif`;g.fillText('2027년',W/2,Y-P-S*.186);
+  g.font=`900 ${S*.037}px "Noto Sans KR",sans-serif`;g.fillText(text('ttl'),W/2,Y-P-S*.1);
+  g.fillStyle=c.dim;g.font=`${fam==='Noto Sans KR'?500:wt} ${S*.03}px "${fam}","Noto Sans KR",sans-serif`;g.fillText(text('motto'),W/2,Y-P-S*.047);
+  BLK.forEach((k,n)=>{const bx=X+n%3*(B+gap),by=Y+Math.floor(n/3)*(B+gap);
+    
+    for(let p=0;p<9;p++){const x=cell(k,p),t=String(val(x.b,x.f)).trim(),cx=bx+p%3*(C+q),cy=by+Math.floor(p/3)*(C+q),[bgc,ink]=tone(x);
+      g.fillStyle=a4&&x.chk&&x.c!=='d'?'#FFFFFF':bgc;g.beginPath();g.roundRect(cx,cy,C,C,S*.012);g.fill();if(a4){g.strokeStyle=mix(c.ink,'#FFFFFF',.38);g.lineWidth=S*.0011;g.stroke()}if(!t)continue;
+      g.fillStyle=ink;let z=C*.24,L=null;
+      for(;z>C*.1;z-=1){g.font=`${x.chk&&wt===700&&fam==='Noto Sans KR'?500:wt} ${z}px "${fam}","Noto Sans KR",sans-serif`;L=lines(g,t,C*.88,z<C*.17);if(L&&L.length*z*1.18<=C*.9)break}
+      (L||[t]).forEach((l,i,a)=>g.fillText(l,cx+C/2,cy+C/2+(i-(a.length-1)/2)*z*1.18))}});
+  g.fillStyle=c.dim;g.font=`500 ${S*.024}px "Noto Sans KR",sans-serif`;g.fillText('© 2027 슈가네 냉장고 @sugar__picks',W/2,Y+S+P+S*.045);
+  blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw 0;
+  jpg=a4?await new Promise(r=>cv.toBlob(r,'image/jpeg',.96)):null;kindNow=kind;
+  // 길게 눌러 저장이 되도록 data: 주소로 보여준다
+  $('img').src=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(blob)});
+  file=`mandalart-2027-${kind}.png`;ready();show({phone:'나의 휴대폰 배경화면',mac:'나의 노트북 배경화면',a4:'A4로 인쇄하기'}[kind]);
+}
+const show=t=>{$('shotname').textContent=t;if(!$('shot').open)$('shot').showModal()};
+$('close').onclick=()=>$('shot').close();
+$('shot').onclick=e=>{if(e.target===$('shot'))$('shot').close()};
+const ready=()=>{const p=kindNow==='a4';$('save').hidden=!downloads;$('pdf').hidden=!downloads||!p;
+  $('note').textContent=p?(downloads?'인쇄할 때 용지는 A4 세로, 배율은 100%로 맞춰 주세요.':'이미지를 길게 눌러 저장한 뒤 A4 세로로 인쇄하세요. 컴퓨터에서는 오른쪽 클릭으로 저장해요.'):downloads?'이미지를 길게 눌러 사진에 저장할 수도 있어요.':'이미지를 길게 눌러 사진에 저장하세요. 컴퓨터에서는 오른쪽 클릭으로 저장해요.'};
+// 정확한 A4 크기 한 쪽짜리 PDF: 400dpi 이미지를 종이 가득 놓는다
+async function toPdf(){const im=new Uint8Array(await jpg.arrayBuffer()),enc=new TextEncoder(),parts=[],at=[];let n=0;
+  const add=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);n+=b.length},obj=(i,...v)=>{at[i]=n;add(i+' 0 obj\n');v.forEach(add);add('\nendobj\n')};
+  const draw='q 595.276 0 0 841.89 0 0 cm /I Do Q';
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.276 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4,`<</Type/XObject/Subtype/Image/Width 3307/Height 4677/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.length}>>\nstream\n`,im,'\nendstream');
+  obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  const xr=n;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(at[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
+const build=async(id)=>{const b=$(id),t=b.textContent;b.disabled=true;b.textContent='만드는 중';try{await make(id)}catch{$('img').removeAttribute('src');$('save').hidden=$('pdf').hidden=true;$('note').textContent='이미지를 만들지 못했어요. 닫고 다시 눌러 주세요.';show('배경화면')}b.disabled=false;b.textContent=t};
+$('phone').onclick=()=>build('phone');$('mac').onclick=()=>build('mac');$('a4').onclick=()=>build('a4');
+const give=async(filename,data)=>{try{await downloads.save({filename,data:await data});$('note').textContent=SOLO?'저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.':'저장했어요.'}
+  catch(e){$('note').textContent=e?.code==='declined'?'저장을 취소했어요.':'여기서는 버튼 저장이 안 돼요. 이미지를 길게 눌러 저장하세요.'}};
+$('save').onclick=()=>give(file,blob);$('pdf').onclick=()=>give('mandalart-2027-a4.pdf',toPdf());
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+addEventListener('online',flush);
+// 일반 웹사이트(깃허브 페이지스)로 열렸을 때의 저장: 휴대폰은 공유 창, 컴퓨터는 내려받기
+const web={save:async({filename,data})=>{
+  const f=new File([data],filename,{type:data.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw{code:'declined'}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+const use=async n=>{try{return await window.claude?.use?.(n)}catch{return null}};
+// 계정 확인을 마친 뒤 그 계정의 저장본만 읽는다. 확인이 안 되면 별도의 방문자 공간을 쓴다.
+async function sessionInfo(){
+  if(SOLO)return{id:null,may:false};
+  let id=null,wait;
+  const check=(async()=>{const user=await use('user');try{const value=await user?.id?.();if(typeof value==='string'&&value)id=value}catch{}
+    let may=false;if(id)try{may=!!(await user.isOwner?.()||await user.canEdit?.()||await user.can?.('data.write')===true)}catch{}return{id,may}})();
+  try{return await Promise.race([check,new Promise(resolve=>{wait=setTimeout(()=>resolve({id,may:false}),5000)})])}finally{clearTimeout(wait)}
+}
+function restoreDraft(key){try{const o=JSON.parse(localStorage.getItem(key)||'{}');if(!o||typeof o!=='object'||Array.isArray(o))return;for(const b of DOCS)if(o[b]&&typeof o[b]==='object'&&!Array.isArray(o[b]))dirty[b]={...o[b]}}catch{}}
+async function start(d){
+  use('downloads').then(x=>{downloads=x||(SOLO?web:null);if(blob&&downloads)ready()});
+  const session=await sessionInfo();me=session.id;
+  draftKey=SOLO?KEY:me?KEY+'-user-'+encodeURIComponent(me)+'-draft':KEY+'-guest';
+  copyKey=me?KEY+'-user-'+encodeURIComponent(me)+'-copy':null;
+  restoreDraft(draftKey);
+  if(d?.storageKey===draftKey&&d?.owner===me){for(const b in d.dirty||{})dirty[b]={...dirty[b],...d.dirty[b]};if(Number.isInteger(d.sel))sel=d.sel}
+  const current=me?readCopy(copyKey):null,legacy=me?readCopy(COPY):null;
+  const old=current?.id===me?current:legacy?.id===me?legacy:null;
+  if(old)Object.assign(remote,old.blocks);
+  editable=true;for(const id of ['copy','load','wipe','phone','mac','a4'])$(id).disabled=false;paint();
+  if(hasDirty())here();else if(old)say('이 계정으로 확인한 브라우저 저장본을 보여줘요');else say('나만의 만다라트를 채워 보세요');
+  const db=session.may?await use('db'):null;
+  if(!db){mode='local';if(hasDirty())here();else if(old)say('이 계정으로 확인한 브라우저 저장본을 보여줘요');return}
+  mode='cloud';col=db.collection('data/users/'+me);
+  $('where').textContent='여기 쓴 내용은 내 계정의 전용 공간에 저장돼서 다른 방문자에게 보이지 않아요. 같은 계정으로 열면 다른 기기에서도 이어 쓸 수 있어요.';
+  const wait=setTimeout(()=>{if(!synced)say('아직 이 브라우저에만 저장돼요. 연결을 기다리는 중이에요')},10000);
+  col.onSnapshot(s=>{
+    for(const x of s.docs)if(!busy[x.id])remote[x.id]={...x.data()};
+    if(!s.metadata.fromCache&&!synced){const ids=s.docs.map(x=>x.id);for(const b in remote)if(!ids.includes(b))delete remote[b];clearTimeout(wait);synced=true;say(hasDirty()?'저장 중':'쓰는 대로 자동 저장돼요');flush()}
+    if(synced)keepCopy();paint();
+  },()=>{clearTimeout(wait);mode='local';here()});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({dirty,sel,owner:me,storageKey:draftKey}));
+for(const id of ['copy','load','wipe','phone','mac','a4'])$(id).disabled=true;
+say('저장 공간을 확인하고 있어요');paint();
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

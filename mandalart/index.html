@@ -9,6 +9,11 @@
 <meta property="og:description" content="오늘 한 칸이면 충분해. 나만의 만다라트를 채우고 배경화면으로 저장하세요.">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// 방문 수와 버튼 사용 횟수만 센다. 사용자가 쓴 글은 절대 보내지 않는다. 공개 주소에서만 켠다.
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(location.hostname==='sugarpark.github.io'){const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-XB76TRFE51';document.head.append(t);gtag('js',new Date());gtag('config','G-XB76TRFE51')}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&display=swap">
 <style>
 :root{--bg:#F9F7F7;--cell:#fff;--line:#DEE0E2;--ink:#112032;--dim:#505B68;--core:#112D4E;--cink:#fff;--tip:#DBE2EF;--bf:"Noto Sans KR"}
@@ -112,7 +117,7 @@ footer{text-align:center;padding:0 16px 48px}footer span{display:inline-block;ba
 <div class="card"><h2>저장하고 인쇄하기</h2><p class="dim">지금 고른 테마와 글씨체, 체크한 일까지 그대로 담겨요. A4는 400dpi라 인쇄해도 또렷해요.</p>
 <div class="row"><button class="btn main" id="phone">휴대폰 배경화면</button><button class="btn" id="mac">노트북 배경화면</button><button class="btn" id="a4">A4 인쇄용</button></div>
 </div>
-<div class="card wide"><h2>내 글은 나만 봐요</h2><p class="dim" id="where">여기 쓴 내용은 만든 사람이나 다른 방문자에게 보이지 않아요. 지금 쓰는 브라우저에만 저장되니, 방문 기록을 지우면 사라질 수 있어요. 아래 코드를 복사해 두면 언제든 되살릴 수 있어요.</p>
+<div class="card wide"><h2>내 글은 나만 봐요</h2><p class="dim" id="where">여기 쓴 내용은 만든 사람이나 다른 방문자에게 보이지 않아요. 지금 쓰는 브라우저에만 저장되니, 방문 기록을 지우면 사라질 수 있어요. 아래 코드를 복사해 두면 언제든 되살릴 수 있어요. 방문 수와 버튼을 누른 횟수는 구글 애널리틱스로 세지만, 쓴 글은 보내지 않아요.</p>
 <div class="row"><button class="btn" id="link">친구에게 링크 복사</button></div>
 <details><summary>백업하고 다른 기기로 옮기기</summary>
 <div class="row" style="margin-top:0"><button class="btn" id="copy">내 코드 복사</button><button class="btn" id="load">코드로 불러오기</button><button class="btn" id="wipe">모두 지우기</button></div>
@@ -124,6 +129,7 @@ footer{text-align:center;padding:0 16px 48px}footer span{display:inline-block;ba
 
 <script>
 {
+const hit=(name,o)=>{if(location.hostname==='sugarpark.github.io')gtag('event',name,{page:'mandalart',...o})};let wrote=false;
 const $=i=>document.getElementById(i),IDX=[0,1,2,3,5,6,7,8],KEY='mandalart-2027',PUBLIC='https://sugarpark.github.io/mandalart/',SOLO=!window.claude&&self===top;
 // 공유 주소: 공개 웹사이트로 열렸으면 그 주소, 파일이나 내 컴퓨터 주소로 열렸으면 PUBLIC
 const URL_=SOLO&&location.protocol==='https:'?location.href.split(/[?#]/)[0]:PUBLIC;
@@ -162,6 +168,8 @@ const hasDirty=()=>Object.keys(dirty).some(b=>Object.keys(dirty[b]).length);
 const later=ms=>{clearTimeout(timer);timer=setTimeout(flush,ms)};
 function merge(o){for(const b in o)dirty[b]={...dirty[b],...o[b]};keep();paint();if(mode==='cloud'&&synced){say('저장 중');later(700)}else here()}
 const put=(b,f,v)=>merge({[b]:{[f]:v}});
+// 이번 방문에서 처음 글을 썼을 때 한 번만 센다
+addEventListener('input',e=>{if(!wrote&&e.target.matches('#ed textarea,#motto,#ttl')){wrote=true;hit('mandalart_write')}});
 function flush(){if(mode==='cloud'&&synced)for(const b in dirty)send(b)}
 async function send(b){
   if(busy[b]||!Object.keys(dirty[b]||{}).length)return;
@@ -270,7 +278,7 @@ function parse(t){t=t.trim();if(!t.startsWith('MDR1.'))throw 0;
   for(const b of DOCS){out[b]={};for(const f of fields(b)){const v=o[b]?.[f];out[b][f]=v===1?1:(v||'').slice(0,24)}}return out}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);tell(ok)}catch{$('code').closest('details').open=true;$('code').value=t;$('code').select();tell('자동 복사가 막혀 있어요. 아래 칸의 내용을 길게 눌러 복사하세요.')}}
 $('copy').onclick=()=>copy(dump(),'코드를 복사했어요. 메모장에 붙여 두세요.');
-$('link').onclick=()=>copy(URL_,'링크를 복사했어요. 친구는 빈 만다라트에서 시작해요.');
+$('link').onclick=()=>{hit('mandalart_share');copy(URL_,'링크를 복사했어요. 친구는 빈 만다라트에서 시작해요.')};
 // 되돌릴 수 없는 버튼은 두 번 눌러야 실행된다
 // ask()가 물어볼 말을 돌려준다. null이면 실행하지 않는다
 function twice(id,ask,run){const b=$(id),name=b.textContent;let t=0;b.onclick=()=>{if(t){clearTimeout(t);t=0;b.textContent=name;run();return}
@@ -321,7 +329,7 @@ async function make(kind){
   jpg=a4?await new Promise(r=>cv.toBlob(r,'image/jpeg',.96)):null;kindNow=kind;
   // 길게 눌러 저장이 되도록 data: 주소로 보여준다
   $('img').src=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(blob)});
-  file=`mandalart-2027-${kind}.png`;ready();show({phone:'나의 휴대폰 배경화면',mac:'나의 노트북 배경화면',a4:'A4로 인쇄하기'}[kind]);
+  file=`mandalart-2027-${kind}.png`;hit('mandalart_image',{kind});ready();show({phone:'나의 휴대폰 배경화면',mac:'나의 노트북 배경화면',a4:'A4로 인쇄하기'}[kind]);
 }
 const show=t=>{$('shotname').textContent=t;if(!$('shot').open)$('shot').showModal()};
 $('close').onclick=()=>$('shot').close();
@@ -340,7 +348,7 @@ async function toPdf(){const im=new Uint8Array(await jpg.arrayBuffer()),enc=new 
   return new Blob(parts,{type:'application/pdf'})}
 const build=async(id)=>{const b=$(id),t=b.textContent;b.disabled=true;b.textContent='만드는 중';try{await make(id)}catch{$('img').removeAttribute('src');$('save').hidden=$('pdf').hidden=true;$('note').textContent='이미지를 만들지 못했어요. 닫고 다시 눌러 주세요.';show('배경화면')}b.disabled=false;b.textContent=t};
 $('phone').onclick=()=>build('phone');$('mac').onclick=()=>build('mac');$('a4').onclick=()=>build('a4');
-const give=async(filename,data)=>{try{await downloads.save({filename,data:await data});$('note').textContent=SOLO?'저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.':'저장했어요.'}
+const give=async(filename,data)=>{try{await downloads.save({filename,data:await data});hit('mandalart_save',{kind:filename.replace(/^mandalart-2027-/,'')});$('note').textContent=SOLO?'저장을 시작했어요. 안 되면 이미지를 길게 눌러 저장하세요.':'저장했어요.'}
   catch(e){$('note').textContent=e?.code==='declined'?'저장을 취소했어요.':'여기서는 버튼 저장이 안 돼요. 이미지를 길게 눌러 저장하세요.'}};
 $('save').onclick=()=>give(file,blob);$('pdf').onclick=()=>give('mandalart-2027-a4.pdf',toPdf());
 
